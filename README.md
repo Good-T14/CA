@@ -44,3 +44,13 @@ Never put it on a public URL: it is financial data and anyone with the link coul
 - No authentication exists in the app. For internal use, put it behind SSO / basic auth / VPN
   (Cloudflare Access, Netlify password, nginx `auth_basic`, etc.).
 - Per-browser storage: each user's data lives only in their own browser; use *Backup JSON/ZIP* regularly.
+
+## Deploy on Streamlit (Community Cloud or self-hosted)
+`app.py` embeds the app in Streamlit via `components.html` (CSS/JS are inlined automatically).
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+Streamlit Community Cloud: push the repo to GitHub, choose `app.py` as the main file.
+Notes: the app is still 100% client-side (data stays in each user's browser, not on the Streamlit server),
+and the optional `data/` starter dataset is not served by Streamlit, so the bundled-data button stays hidden.
