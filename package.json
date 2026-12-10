@@ -1,0 +1,9 @@
+{
+  "name": "ca-reconciliation-studio",
+  "version": "2.4.3",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve -l 8080 .",
+    "build": "node scripts/build.mjs"
+  }
+}
